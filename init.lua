@@ -191,7 +191,7 @@ do
     update_in_insert = false,
     severity_sort = true,
     float = { border = 'rounded', source = 'if_many' },
-    underline = { severity = { min = vim.diagnostic.severity.WARN } },
+    underline = { severity = { min = vim.diagnostic.severity.ERROR} },
 
     -- Can switch between these as you prefer
     virtual_text = true, -- Text shows up at the end of the line
@@ -733,7 +733,8 @@ do
   --  See `:help lsp-config` for information about keys and how to configure
   ---@type table<string, vim.lsp.Config>
   local servers = {
-    -- clangd = {},
+    clangd = {},
+    pylsp = {}, 
     -- gopls = {},
     -- pyright = {},
     -- tsc = {},
@@ -743,7 +744,6 @@ do
     --
     -- But for many setups, the LSP (`rust_analyzer`) will work just fine
     -- rust_analyzer = {},
-
     stylua = {}, -- Used to format Lua code
 
     -- Special Lua Config, as recommended by neovim help docs
